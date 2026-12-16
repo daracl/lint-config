@@ -1,6 +1,6 @@
 {
   "name": "@daracl/lint-config",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Daracl 공통 ESLint(JS/TS/HTML/Vue) + Stylelint(CSS/SCSS/Vue style) 설정",
   "type": "module",
   "license": "MIT",
@@ -26,6 +26,7 @@
     "./eslint": "./eslint/index.js",
     "./eslint/base": "./eslint/base.js",
     "./eslint/vue": "./eslint/vue.js",
+    "./globals": "./eslint/globals.js",
     "./stylelint": "./stylelint/index.js",
     "./package.json": "./package.json"
   },

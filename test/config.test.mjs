@@ -75,3 +75,8 @@ test("Stylelint: SCSS 와 .vue <style lang=scss>", async () => {
   const vue = "<template>\n  <div style=\"width: 100%\" />\n</template>\n\n<style lang=\"scss\" scoped>\n.a {\n  margin: 0px;\n}\n</style>\n";
   assert.ok((await stylelintRules(vue, "A.vue")).includes("length-zero-no-unit"));
 });
+
+test("globals 재export", async () => {
+  const { default: globals } = await import("@daracl/lint-config/globals");
+  assert.ok("describe" in globals.jest);
+});
