@@ -1,0 +1,76 @@
+{
+  "name": "@daracl/lint-config",
+  "version": "0.1.0",
+  "description": "Daracl 공통 ESLint(JS/TS/HTML/Vue) + Stylelint(CSS/SCSS/Vue style) 설정",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "daracl",
+    "email": "darainfosys@gmail.com",
+    "url": "https://ui.daracl.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/daracl/lint-config.git"
+  },
+  "keywords": [
+    "eslint",
+    "eslintconfig",
+    "stylelint",
+    "stylelint-config",
+    "vue",
+    "typescript"
+  ],
+  "exports": {
+    ".": "./eslint/index.js",
+    "./eslint": "./eslint/index.js",
+    "./eslint/base": "./eslint/base.js",
+    "./eslint/vue": "./eslint/vue.js",
+    "./stylelint": "./stylelint/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "eslint",
+    "stylelint"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "stylelint": "^18.0.0",
+    "typescript": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "stylelint": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "@html-eslint/eslint-plugin": "0.70.0",
+    "@stylistic/eslint-plugin": "6.1.0",
+    "eslint-plugin-vue": "10.13.0",
+    "globals": "17.15.0",
+    "postcss-html": "2.0.1",
+    "postcss-scss": "4.0.9",
+    "stylelint-config-recommended-vue": "2.0.0",
+    "stylelint-config-standard": "41.1.0",
+    "stylelint-config-standard-scss": "18.0.0",
+    "typescript-eslint": "8.76.0",
+    "vue-eslint-parser": "10.5.1"
+  },
+  "devDependencies": {
+    "eslint": "10.6.0",
+    "stylelint": "18.2.0",
+    "typescript": "5.9.3"
+  }
+}

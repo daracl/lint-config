@@ -1,0 +1,69 @@
+// ESLint Vue 설정: .vue 파일 규칙(공통 규칙은 eslint/base.js)
+// <style> 블록은 stylelint(@daracl/lint-config/stylelint) 가 검사한다.
+import js from "@eslint/js";
+import { defineConfig } from "eslint/config";
+import vue from "eslint-plugin-vue";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+import vueParser from "vue-eslint-parser";
+import { commonRules, defaultBrowserFiles, tsRules } from "./base.js";
+import { createStylistic, createVueTemplateRules } from "./format.js";
+
+// 컴포넌트 작성 규칙
+export const vueRules = {
+  // 블록 순서: script -> template -> style
+  "vue/block-order": ["error", { order: ["script", "template", "style"] }],
+  "vue/attributes-order": "off",
+  "vue/multi-word-component-names": "off",
+  "vue/no-v-html": "off",
+  "vue/require-default-prop": "off",
+  "vue/require-prop-types": "off",
+  "vue/max-attributes-per-line": "off",
+  "vue/singleline-html-element-content-newline": "off",
+  "vue/multiline-html-element-content-newline": "off",
+  "vue/html-self-closing": "off",
+  "vue/component-name-in-template-casing": ["error", "PascalCase"],
+  "vue/component-options-name-casing": ["error", "PascalCase"],
+  "vue/custom-event-name-casing": ["error", "camelCase"],
+  "vue/define-macros-order": ["error", { order: ["defineOptions", "defineProps", "defineEmits", "defineSlots"] }],
+  "vue/dot-location": ["error", "property"],
+  "vue/html-comment-content-spacing": ["error", "always", { exceptions: ["-"] }],
+  "vue/no-unused-refs": "error",
+  "vue/prefer-separate-static-class": "error"
+};
+
+/** 디렉터리 glob 을 .vue 파일 glob 으로 */
+function vueGlobs(patterns) {
+  return patterns.filter(p => p.endsWith("/**")).map(p => `${p}/*.vue`);
+}
+
+/**
+ * @param {object} [options]
+ * @param {Partial<import("./format.js").defaultFormat>} [options.format] 포맷 값
+ * @param {string[]} [options.browser] 브라우저 전역 변수를 쓰는 디렉터리 glob
+ * @param {boolean} [options.autoImport] unplugin-auto-import 사용 여부(true 면 no-undef 를 끄고 vue-tsc 에 맡긴다)
+ */
+export function createVue({ format, browser = defaultBrowserFiles, autoImport = true } = {}) {
+  const browserVue = vueGlobs(browser);
+  return defineConfig(
+    {
+      files: ["**/*.vue"],
+      extends: [js.configs.recommended, tseslint.configs.recommended, vue.configs["flat/recommended"], createStylistic(format)],
+      languageOptions: {
+        parser: vueParser,
+        parserOptions: { parser: tseslint.parser, extraFileExtensions: [".vue"], sourceType: "module" }
+      },
+      rules: {
+        ...commonRules,
+        ...tsRules,
+        ...vueRules,
+        ...createVueTemplateRules(format),
+        // Vite auto-import 로 들어오는 이름은 vue-tsc 가 검사한다
+        ...(autoImport ? { "no-undef": "off" } : {})
+      }
+    },
+    browserVue.length ? { files: browserVue, languageOptions: { globals: globals.browser } } : []
+  );
+}
+
+export default createVue();
