@@ -3,7 +3,10 @@
 Daracl 프로젝트 공통 lint 설정입니다.
 
 - **ESLint** (flat config, ESLint 10): JS / TS / HTML / Vue. 코드 포맷은 `@stylistic` 이 맡는다(Prettier 미사용)
+  - import 정리: 안 쓰는 import 삭제, 중복 합치기, 순서 정렬(type → Node 내장 → 외부 패키지 → 내부 → 상대 경로). 모두 `--fix` 로 고쳐진다
+  - 버그 방지: `eqeqeq`(`== null` 은 허용), `no-eval`, `no-throw-literal`, `array-callback-return` 등
 - **Stylelint** (Stylelint 18): CSS / SCSS / `.vue` 의 `<style>`. 클래스명은 kebab-case 또는 BEM
+  - `stylelint-disable` 주석: 필요 없는 것과 없는 규칙을 가리키는 것은 오류, 이유(`-- 설명`)가 없는 것은 경고
 
 ## 설치
 
@@ -57,7 +60,25 @@ export default daracl(
 ### 부분만 쓰기
 
 ```js
-import { createBase, createVue, commonRules, tsRules, vueRules } from "@daracl/lint-config/eslint";
+import { createBase, createVue, commonRules, importRules, tsRules, vueRules } from "@daracl/lint-config/eslint";
+```
+
+### 안 쓰는 변수 규칙
+
+안 쓰는 import / 변수는 `unused-imports/no-unused-imports`, `unused-imports/no-unused-vars` 가 검사한다.
+`no-unused-vars`, `@typescript-eslint/no-unused-vars` 는 꺼져 있으므로, 옵션을 바꾸거나 주석으로 끌 때는 `unused-imports/*` 이름을 쓴다.
+
+```js
+// 이름이 _ 로 시작하면 검사하지 않는다
+const _unused = 1;
+// eslint-disable-next-line unused-imports/no-unused-vars
+const temp = 2;
+```
+
+import 정렬을 끄려면:
+
+```js
+export default daracl({}, { rules: { "perfectionist/sort-imports": "off" } });
 ```
 
 ## Stylelint

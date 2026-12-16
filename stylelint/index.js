@@ -48,6 +48,10 @@ export const scssRules = {
 // extends 는 stylelint 가 이 파일 위치 기준으로 찾으므로 쓰는 프로젝트에 공유 설정을 설치할 필요가 없다
 export default {
   extends: ["stylelint-config-standard", "stylelint-config-recommended-vue/scss"],
+  // stylelint-disable 주석 검사: 필요 없는 것, 없는 규칙을 가리키는 것은 오류, 이유(-- 설명)가 없는 것은 경고
+  reportNeedlessDisables: true,
+  reportInvalidScopeDisables: true,
+  reportDescriptionlessDisables: [true, { severity: "warning" }],
   rules: commonRules,
   overrides: [
     {

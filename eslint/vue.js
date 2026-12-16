@@ -1,12 +1,12 @@
 // ESLint Vue 설정: .vue 파일 규칙(공통 규칙은 eslint/base.js)
 // <style> 블록은 stylelint(@daracl/lint-config/stylelint) 가 검사한다.
 import js from "@eslint/js";
-import { defineConfig } from "eslint/config";
 import vue from "eslint-plugin-vue";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import vueParser from "vue-eslint-parser";
-import { commonRules, defaultBrowserFiles, tsRules } from "./base.js";
+import { commonRules, defaultBrowserFiles, importPlugins, tsRules } from "./base.js";
 import { createStylistic, createVueTemplateRules } from "./format.js";
 
 // 컴포넌트 작성 규칙
@@ -29,7 +29,18 @@ export const vueRules = {
   "vue/dot-location": ["error", "property"],
   "vue/html-comment-content-spacing": ["error", "always", { exceptions: ["-"] }],
   "vue/no-unused-refs": "error",
-  "vue/prefer-separate-static-class": "error"
+  "vue/prefer-separate-static-class": "error",
+  // template 안의 식에도 script 와 같은 기준을 적용한다
+  "vue/eqeqeq": ["error", "smart"],
+  "vue/object-shorthand": ["error", "always", { avoidQuotes: true, ignoreConstructors: false }],
+  "vue/prefer-template": "error",
+  "vue/no-irregular-whitespace": "error",
+  // :foo="'bar'" -> foo="bar", {{ "text" }} -> text
+  "vue/no-useless-v-bind": "error",
+  "vue/no-useless-mustaches": "error",
+  // :v-if="..." 같은 오타
+  "vue/no-restricted-v-bind": ["error", "/^v-/"],
+  "vue/padding-line-between-blocks": ["error", "always"]
 };
 
 /** 경로 glob 과 .vue 확장자를 함께 만족하는 파일(flat config 의 중첩 배열 = AND) */
@@ -48,6 +59,7 @@ export function createVue({ format, browser = defaultBrowserFiles, autoImport = 
   return defineConfig(
     {
       files: ["**/*.vue"],
+      plugins: importPlugins,
       extends: [js.configs.recommended, tseslint.configs.recommended, vue.configs["flat/recommended"], createStylistic(format)],
       languageOptions: {
         parser: vueParser,

@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import { createBase } from "./base.js";
 import { createVue } from "./vue.js";
 
-export { commonRules, createBase, jsFiles, tsFiles, tsRules } from "./base.js";
+export { commonRules, createBase, importPlugins, importRules, jsFiles, tsFiles, tsRules, unusedVarsOptions } from "./base.js";
 export { createStylistic, createVueTemplateRules, defaultFormat } from "./format.js";
 export { createVue, vueRules } from "./vue.js";
 

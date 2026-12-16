@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pnpm lint)",
+      "Bash(pnpm lint:fix)",
+      "Bash(pnpm test)",
+      "Bash(pnpm verify)",
+      "Bash(pnpm pack --dry-run)",
+      "Bash(pnpm publish:dry)",
+      "PowerShell(pnpm lint)",
+      "PowerShell(pnpm lint:fix)",
+      "PowerShell(pnpm test)",
+      "PowerShell(pnpm verify)",
+      "PowerShell(pnpm pack --dry-run)",
+      "PowerShell(pnpm publish:dry)"
+    ],
+    "ask": [
+      "Bash(pnpm release*)",
+      "Bash(pnpm version *)",
+      "PowerShell(pnpm release*)",
+      "PowerShell(pnpm version *)"
+    ],
+    "deny": [
+      "Bash(pnpm publish *)",
+      "Bash(npm publish *)",
+      "PowerShell(pnpm publish *)",
+      "PowerShell(npm publish *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .claude/hooks/lint-file.mjs",
+            "timeout": 60,
+            "statusMessage": "ESLint 자동 수정 중..."
+          }
+        ]
+      }
+    ]
+  }
+}
