@@ -109,6 +109,24 @@ export default {
 
 ## 배포
 
+배포는 GitHub Actions(`.github/workflows/publish-npm.yml`)가 합니다.
+`master` 에 push 될 때 `package.json` 의 `version` 이 이전 커밋과 다르면 `pnpm verify` 후 npm 에 올립니다.
+
 ```bash
-pnpm publish   # publishConfig.access = public
+pnpm verify              # lint + 설정 동작 테스트 + 배포 파일 목록 확인
+pnpm publish:dry         # 실제로 올리지 않고 배포 과정만 확인
+
+pnpm release:patch       # 0.0.1 -> 0.0.2 : 오류 수정
+pnpm release:minor       # 0.0.1 -> 0.1.0 : 규칙 추가 / warn -> error 등 쓰는 쪽 결과가 바뀌는 변경
+pnpm release:major       # 0.0.1 -> 1.0.0 : 옵션 이름 변경, ESLint / Stylelint 메이저 업그레이드
 ```
+
+- `release:*` 는 버전을 올려 `chore: release vX.Y.Z` 커밋과 `vX.Y.Z` 태그를 만들고 push 한다. 그러면 워크플로가 배포한다. 작업 트리가 깨끗해야 한다
+- 로컬에서 직접 `pnpm publish` 하지 않는다(워크플로가 같은 버전을 다시 올리려다 실패한다)
+
+### 워크플로 인증 설정(처음 한 번)
+
+- 기본은 npm Trusted Publishing(OIDC): npmjs.com 의 패키지 설정 > Trusted Publisher 에 GitHub `daracl/lint-config`, 워크플로 `publish-npm.yml` 을 등록한다
+- Trusted Publishing 은 패키지가 npm 에 있어야 등록할 수 있으므로, 첫 배포는 토큰 방식으로 한다:
+  저장소 Settings > Variables 에 `NPM_AUTH_MODE=token`, Secrets 에 `NPM_TOKEN`(npm Automation 토큰)을 넣는다.
+  첫 배포 뒤 Trusted Publisher 를 등록하고 `NPM_AUTH_MODE` 변수를 지우면 OIDC 로 바뀐다

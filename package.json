@@ -1,6 +1,6 @@
 {
   "name": "@daracl/lint-config",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Daracl 공통 ESLint(JS/TS/HTML/Vue) + Stylelint(CSS/SCSS/Vue style) 설정",
   "type": "module",
   "license": "MIT",
@@ -35,7 +35,14 @@
   ],
   "scripts": {
     "lint": "eslint .",
-    "test": "node --test"
+    "lint:fix": "eslint . --fix",
+    "test": "node --test \"test/*.test.mjs\"",
+    "verify": "pnpm lint && pnpm test && pnpm pack --dry-run",
+    "prepublishOnly": "pnpm verify",
+    "publish:dry": "pnpm publish --dry-run --no-git-checks",
+    "release:patch": "pnpm version patch -m \"chore: release v%s\" && git push --follow-tags",
+    "release:minor": "pnpm version minor -m \"chore: release v%s\" && git push --follow-tags",
+    "release:major": "pnpm version major -m \"chore: release v%s\" && git push --follow-tags"
   },
   "publishConfig": {
     "access": "public",
@@ -72,5 +79,9 @@
     "eslint": "10.6.0",
     "stylelint": "18.2.0",
     "typescript": "5.9.3"
-  }
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "packageManager": "pnpm@12.28.0"
 }
