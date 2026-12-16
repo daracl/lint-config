@@ -32,9 +32,9 @@ export const vueRules = {
   "vue/prefer-separate-static-class": "error"
 };
 
-/** 디렉터리 glob 을 .vue 파일 glob 으로 */
+/** 경로 glob 과 .vue 확장자를 함께 만족하는 파일(flat config 의 중첩 배열 = AND) */
 function vueGlobs(patterns) {
-  return patterns.filter(p => p.endsWith("/**")).map(p => `${p}/*.vue`);
+  return patterns.map(p => [p, "**/*.vue"]);
 }
 
 /**

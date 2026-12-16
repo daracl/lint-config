@@ -1,6 +1,6 @@
 {
   "name": "@daracl/lint-config",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Daracl 공통 ESLint(JS/TS/HTML/Vue) + Stylelint(CSS/SCSS/Vue style) 설정",
   "type": "module",
   "license": "MIT",

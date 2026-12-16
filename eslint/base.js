@@ -40,9 +40,12 @@ export const tsRules = {
   "@typescript-eslint/consistent-type-imports": ["error", { disallowTypeAnnotations: false, fixStyle: "separate-type-imports", prefer: "type-imports" }]
 };
 
-/** 파일 glob 에 JS/TS 확장자를 붙인다(디렉터리 glob 이면 하위 JS/TS 파일로) */
-function scriptGlobs(patterns) {
-  return patterns.map(p => (p.endsWith("/**") ? `${p}/*.{js,mjs,cjs,ts,tsx,mts,cts}` : p));
+/**
+ * 경로 glob 과 JS/TS 확장자를 함께 만족하는 파일만 대상으로 한다(flat config 의 중첩 배열 = AND).
+ * "**" 처럼 확장자 없는 glob 을 넘겨도 JSON / Markdown 이 검사 대상이 되지 않는다.
+ */
+export function scriptGlobs(patterns) {
+  return patterns.map(p => [p, `**/*.{js,mjs,cjs,ts,tsx,mts,cts}`]);
 }
 
 /**

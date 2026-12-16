@@ -1,7 +1,10 @@
 // 코드 포맷 옵션: script(@stylistic) 와 Vue template(vue/*) 규칙을 같은 값으로 만든다.
 import stylistic from "@stylistic/eslint-plugin";
 
-/** 기본 포맷 값 */
+/**
+ * 기본 포맷 값. @stylistic `configs.customize()` 옵션을 그대로 받으므로
+ * arrowParens(boolean), quoteProps("as-needed" | "consistent-as-needed" ...), jsx 등도 넘길 수 있다.
+ */
 export const defaultFormat = {
   indent: 2,
   quotes: "double",
